@@ -1,6 +1,3 @@
--- Work.ink Loader
--- Place in: game.StarterPlayer.StarterPlayerScripts
-
 local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 local GuiService = game:GetService("GuiService")
@@ -8,9 +5,9 @@ local GuiService = game:GetService("GuiService")
 local WORKINK_LINK = "https://work.ink/3eX1/key-system"
 local PLACE_ID = game.PlaceId
 
--- Map PlaceIds to your raw GitHub cheat URLs. Add more games as needed.
+
 local CHEAT_URLS = {
-    [110350077482444] = "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/clans_versus_cheat.lua", -- REPLACE THIS
+    [110350077482444] = "https://raw.githubusercontent.com/Fhetsz1/akmenhub/refs/heads/main/versus.lua",
 }
 
 local function getSafeGui()
@@ -53,7 +50,6 @@ local function notify(msg, color)
     end)
 end
 
--- Build Key UI in CoreGui
 local screenGui = Instance.new("ScreenGui")
 screenGui.Name = "WorkInkAuth"
 screenGui.ResetOnSpawn = false
@@ -126,7 +122,6 @@ end)
 
 local function validateToken(token)
     notify("Validating token...", Color3.fromRGB(255, 200, 80))
-    -- ?deleteToken=1 makes it one-time use. Remove if you want reusable tokens.
     local url = "https://work.ink/_api/v2/token/isValid/" .. HttpService:UrlEncode(token) .. "?deleteToken=1"
     
     local success, response = pcall(function()
